@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="local.kindboard.dashboard" version="1.0" viewmodes="application" xmlns="http://www.w3.org/ns/widgets" xmlns:kindle="http://kindle.amazon.com/ns/widget-extensions">
+<name>今日看板</name><content src="index.html"/>
+<access origin="http://192.168.0.2:8765" subdomains="false"/>
+<kindle:chrome><kindle:asset key="configureSearchBar" value="none"/></kindle:chrome>
+<feature name="http://kindle.amazon.com/apis" required="true"><param name="appmgr" value="yes"/><param name="messaging" value="yes"/></feature>
+<kindle:messaging><kindle:app name="com.lab126.pillow" value="yes"/></kindle:messaging>
+</widget>

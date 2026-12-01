@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>今日看板</title>
+<style>*{-webkit-box-sizing:border-box;box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:white;color:black;font:16px sans-serif}#bar{position:absolute;top:0;left:0;right:32px;z-index:2;height:44px;background:white;display:none;border-bottom:1px solid black;padding:0 12px;line-height:42px}button{background:white;border:1px solid black;font-size:16px;padding:5px 12px;margin-left:8px}#actions{float:right}#panel{overflow:hidden;position:absolute;top:0;left:0;right:0;bottom:0}iframe{display:block;width:100%;height:100%;margin:0;padding:0;border:0}#reveal{position:absolute;top:4px;right:24px;width:32px;height:44px;margin:0;padding:0;border:0;background:white;text-align:center;z-index:3}#reveal i{display:inline-block;width:4px;height:4px;margin:0 2px;background:black;border-radius:2px;vertical-align:middle}@media(max-width:480px){#reveal{height:38px}}</style></head>
+<body><button id="reveal" onclick="showBoardControls()" aria-label="打开看板菜单"><i></i><i></i><i></i></button><div id="bar"><span id="status">正在连接</span><span id="actions"><button onclick="openHome()">看板首页</button><button onclick="leave()">退出</button></span></div><div id="panel"><iframe id="board" src="offline.html" title="今日看板" frameborder="0" scrolling="auto"></iframe></div>
+<script>
+var base='http://192.168.0.2:8765/not-configured/';
+var connected=false;
+function leave(){if(window.stopBoardAwake)stopBoardAwake();if(window.restoreSystemBar)restoreSystemBar();if(window.kindle&&kindle.appmgr){kindle.appmgr.start('com.lab126.booklet.home');}}
+function openHome(){document.getElementById('board').src=connected?base:'offline.html';}
+function check(){
+ var probe=new Image(),done=false;
+ var timer=setTimeout(function(){if(!done){done=true;lost();}},8000);
+ function lost(){connected=false;document.getElementById('status').innerHTML='离线 · 上次内容';document.getElementById('board').src='offline.html';}
+ probe.onload=function(){if(done)return;done=true;clearTimeout(timer);document.getElementById('status').innerHTML='今日看板';if(!connected){connected=true;openHome();}};
+ probe.onerror=function(){if(done)return;done=true;clearTimeout(timer);lost();};
+ probe.src=base+'health.gif?t='+new Date().getTime();
+}
+check();setInterval(check,60000);
+</script><script src="statusbar.js"></script><script src="awake.js"></script></body></html>

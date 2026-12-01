@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kindle 今日看板"
+  short_description: "搭建个人桌面看板，整理今日重点、日程与资讯，并准备 Kindle 安装包"
+  default_prompt: "用 $kindle-today-board 帮我搭建自己的今日看板，并生成适合我的 Kindle 的安装包。"
