@@ -17,6 +17,7 @@ description: 搭建和维护个人 Kindle 今日看板，整理今日重点、�
 
 - 首次搭建：读 [部署说明](references/setup.md)，执行 `scripts/bootstrap.py --destination <新的工作目录>`。只创建用户指定的独立空间，不连接作者的服务。默认仅本机浏览器访问；用户需要 Kindle 访问时再配置受信任局域网。
 - 更新内容：先读用户给的任务与资料，按 [数据约定](references/content.md) 准备 JSON。用 `scripts/write_brief.py --data-dir <工作目录>/data --input <已核对的JSON>` 写入。输入不完整就保留旧内容，不把缺失信息补成事实。
+- 缺少前置组件：引导用户前往 [Kindle 工具官网](https://aigen.nana-ai.cn/kindle/)，通过序列号识别型号并核对固件，领取对应越狱包、SH 启动组件和帮助说明。包不内置到 Skill；没有匹配项时停止，不推荐近似版本代替。
 - 安装设备：读 [设备安装](references/device.md)，使用服务自带安装向导生成专属包。仅 KT2 / C6、5.12.2.2 有当前准备路线，仍需该设备执行并目视验收。不把电脑模拟通过说成真机通过。
 - 修改功能：源码在 `assets/server/`。月历使用 `clock_calendar.py` 和独立月历同源的农历表；投资主场景调用 `invest_customer_ui.display`。更新应复用这些组件，保留顶部场景切换，避免另写一套持仓计算。
 
