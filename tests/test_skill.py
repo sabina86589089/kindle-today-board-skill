@@ -16,6 +16,14 @@ class SkillTests(unittest.TestCase):
    second=subprocess.run([sys.executable,str(S/'scripts/bootstrap.py'),'--destination',str(dest)],capture_output=True,text=True)
    self.assertNotEqual(second.returncode,0)
    self.assertEqual((dest/'data/.access-code').read_text(),key)
+ def test_license_is_shipped_into_the_initialized_workspace(self):
+  with tempfile.TemporaryDirectory() as d:
+   dest=Path(d)/'board'
+   result=subprocess.run([sys.executable,str(S/'scripts/bootstrap.py'),'--destination',str(dest)],capture_output=True,text=True)
+   self.assertEqual(result.returncode,0,result.stderr)
+   self.assertTrue((S/'LICENSE.txt').is_file())
+   self.assertEqual((dest/'LICENSE.txt').read_bytes(),(S/'LICENSE.txt').read_bytes())
+   self.assertEqual((dest/'app/LICENSE.txt').read_bytes(),(S/'LICENSE.txt').read_bytes())
  def test_invalid_news_does_not_overwrite_existing_data(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);data=root/'data';data.mkdir();(data/'board.json').write_text('{}')

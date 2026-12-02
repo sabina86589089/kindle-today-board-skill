@@ -10,6 +10,7 @@ def bootstrap(destination):
     source=Path(__file__).resolve().parents[1]/'assets/server'
     destination.mkdir(parents=True,mode=0o700)
     shutil.copytree(source,destination/'app')
+    shutil.copy2(Path(__file__).resolve().parents[1]/'LICENSE.txt',destination/'LICENSE.txt')
     data=destination/'data';data.mkdir(mode=0o700)
     subprocess.run([sys.executable,str(destination/'app/init_data.py'),'--data-dir',str(data)],check=True,capture_output=True)
     path=data/'family.json';family=json.loads(path.read_text());family['scenes']=['work','clock','invest'];path.write_text(json.dumps(family,ensure_ascii=False,indent=2)+'\n')

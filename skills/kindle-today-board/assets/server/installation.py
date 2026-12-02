@@ -42,6 +42,7 @@ def build(code_root,server_url,token):
     files['checksums.md5']=manifest.encode()
     output=io.BytesIO()
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as z:
+        z.writestr('LICENSE.txt',(code_root/'LICENSE.txt').read_bytes())
         for name,raw in files.items():z.writestr('kindleboard/'+name,raw)
         z.writestr('documents/安装今日看板.sh', '#!/bin/sh\nsh /mnt/us/kindleboard/install-board.sh || exit 1\nsh /mnt/us/kindleboard/launch.sh\n')
         z.writestr('安装说明.txt', '今日看板安装包 '+VERSION+'\n仅支持已验证的 KT2/C6 + 5.12.2.2，并且已能从书库运行 .sh 文件。\n此包已绑定当前个人空间，包含设备凭据，请勿公开分享。\n\n1. 解压，将 kindleboard 文件夹放到 Kindle 根目录，将 documents 内的安装今日看板.sh 放入 Kindle 的 documents 文件夹。不要多套一层目录。\n2. 安全弹出 Kindle 并拔线；在书库打开“安装今日看板”。\n3. 安装成功后自动进入看板，以后打开“今日看板”。\n4. 手机管理页查看设备是否连接；连接记录只证明客户端访问了服务，不代替屏幕目视验收。\n5. 如果入口不显示，先确认 .sh 启动器前置条件，不要反复点击下载。\n6. 如果失败，重新USB连接读取 kindleboard/setup.log。末尾应有 APP_REGISTERED 和 SETUP_EXIT=0。只有文件复制完成不代表安装成功。\n7. 若重新生成了另一台设备的包，可在管理页撤销之前不用的设备。\n\n服务地址：'+server_url+'\n设备端不需要 Codex 或树莓派；服务仍需常在线。\n现有设备已有同名 kindleboard 目录时先备份，不要无差别覆盖。\n')

@@ -1,5 +1,7 @@
 # Kindle 今日看板 Skill
 
+> **个人自用；禁止未经授权转售及付费对外交付。** 商业使用须书面授权，详见 [LICENSE.txt](LICENSE.txt)。
+
 让闲置 Kindle 成为桌面上的个人看板：今日重点、项目进度、日程、时钟月历，以及按需整理的行业资讯。
 
 这是可供 AI 助手使用的 Skill，附带独立 Python 看板和设备包生成器。Skill 在电脑端运行，Kindle 显示网页；不需要把模型装进 Kindle。
@@ -62,4 +64,6 @@ python3 -m unittest discover -s tests
 
 [Skill 指令](skills/kindle-today-board/SKILL.md) · [内容格式](skills/kindle-today-board/references/content.md) · [项目介绍文章](docs/公众号文章.md)
 
-本次公开的是项目代码与 Skill。暂未指定开源许可证，不能将“公开可查看”理解为已授予任意商业再分发许可。
+本项目源码公开，采用[个人自用许可与禁止转售声明](LICENSE.txt)，不是无限制开源。允许本人部署、自用、学习和修改；未经书面授权，禁止打包转售、收费分发、付费代部署和对外付费托管。个人自用包括整理本人的工作信息。第三方内容按原许可执行。
+
+此限制是版权与使用许可约束，不是防破解技术锁。源码公开后，无法保证他人不能复制或移除本地检查。

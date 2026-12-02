@@ -34,6 +34,7 @@ class HTTPTests(unittest.TestCase):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
      assert archive.testzip() is None
      assert 'documents/安装今日看板.sh' in archive.namelist()
+     assert archive.read('LICENSE.txt') == (skill/'LICENSE.txt').read_bytes()
      assert 'not-configured' not in archive.read('kindleboard/index.html').decode()
     print('PASS: empty workspace -> researched-brief input -> HTTP home, clock, investment, date -> per-device installation ZIP. No developer data, no real-device writes.')
    finally:
